@@ -108,6 +108,15 @@ npx knip
 
 **Functional application**
 
+<img width="1123" height="825" alt="refine (6)" src="https://github.com/user-attachments/assets/c26bc16e-425b-47ec-9514-664867423995" />
+<img width="1888" height="895" alt="refine (5)" src="https://github.com/user-attachments/assets/f53e2e86-8f7d-41df-992f-723560e964f6" />
+<img width="1890" height="896" alt="refine (4)" src="https://github.com/user-attachments/assets/30c94846-c509-4258-9f29-312f91b4be76" />
+<img width="1895" height="901" alt="refine (3)" src="https://github.com/user-attachments/assets/2e10d84a-90b0-4f5c-bf88-7edc9ad1e5f5" />
+<img width="1852" height="888" alt="refine (2)" src="https://github.com/user-attachments/assets/8b9b5e1b-c3e5-4bbc-92d2-ad198d7f5b75" />
+<img width="1869" height="909" alt="refine (1)" src="https://github.com/user-attachments/assets/1809fe85-019c-41b1-97c8-4be9d777a5a9" />
+<img width="1142" height="838" alt="refine (7)" src="https://github.com/user-attachments/assets/d8ee99c6-ea9b-48f9-bbe2-6b508e286a6a" />
+
+
 The current implementation includes the complete prompt refinement workflow, from initial idea and structured input to the final improved prompt.
 
 ---
