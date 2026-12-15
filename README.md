@@ -18,7 +18,7 @@ The result is a more precise prompt, ready to copy or use with an AI assistant.
 - **Prompt Templates** — Start with predefined templates for different use cases.
 - **Two Working Modes** — Choose the workflow that best fits your prompt creation process.
 - **Structured Input** — Organize your ideas through specific fields:
-  - Idea
+  - Idea 
   - Role
   - Context
   - Objective
