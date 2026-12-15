@@ -1,113 +1,115 @@
+
+
 # Refine AI
 
-**Convierte una idea en un prompt refinado.**
+**Turn rough ideas into better prompts.**
 
-Refine AI es una aplicación que ayuda a transformar ideas e instrucciones iniciales en prompts más claros, estructurados y efectivos para trabajar con modelos de inteligencia artificial.
+Refine AI is a prompt refinement tool designed to help users transform incomplete ideas into clear, structured, and actionable prompts.
 
-## ✨ Características
+Instead of struggling to write the perfect prompt from scratch, users can describe what they want to achieve, provide additional context, and let Refine guide them through the process.
 
-- **Mejora directa:** transforma una idea en un prompt optimizado.
-- **Modo guiado:** genera preguntas para obtener información adicional antes de refinar el prompt.
-- **Vista previa:** permite revisar la idea original y el resultado refinado.
-- **Mejoras aplicadas:** muestra los cambios realizados durante el proceso.
-- **Historial:** guarda los prompts refinados y permite recuperar versiones anteriores.
-- **Copiar:** copia el prompt al portapapeles.
-- **Descargar:** permite descargar el prompt como archivo de texto.
-- **Integración con ChatGPT:** abre ChatGPT con el prompt preparado.
-
-## 🛠️ Tecnologías
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Lucide React
-- Supabase
-- Groq API
-
-## ⚙️ Configuración
-
-### Requisitos
-
-- Node.js
-- Una cuenta de Supabase
-- Una API Key de Groq
-
-### Instalación
-
-Clona el repositorio:
-
-```bash
-git clone <REPOSITORY_URL>
-cd refine-ai
-```
-
-Instala las dependencias:
-
-```bash
-npm install
-```
-
-### Variables de entorno
-
-Crea un archivo `.env.local` en la raíz del proyecto:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-GROQ_API_KEY=
-```
-
-Completa las variables con las credenciales correspondientes.
-
-### Supabase
-
-El proyecto utiliza Supabase para autenticación e historial.
-
-Es necesario configurar:
-
-- Google como proveedor de autenticación.
-- La URL de callback `/auth/callback`.
-- La tabla `prompt_history`.
-- Las políticas de Row Level Security (RLS).
-
-### Ejecutar en desarrollo
-
-```bash
-npm run dev
-```
-
-Abre [http://localhost:3000](http://localhost:3000).
-
-## 📂 Funcionalidades principales
-
-### Refinamiento de prompts
-
-El usuario puede elegir entre dos modalidades:
-
-- **Directa:** genera una versión refinada sin preguntas adicionales.
-- **Guiada:** genera preguntas para completar el contexto y posteriormente construir el prompt.
-
-### Historial
-
-Los prompts refinados se almacenan en Supabase asociados al usuario autenticado.
-
-La aplicación recupera los últimos 30 registros, ordenados por fecha de creación.
-
-Desde el historial es posible recuperar una versión anterior y visualizarla nuevamente.
-
-## 🔒 Seguridad
-
-- Autenticación mediante Supabase.
-- Historial asociado al usuario autenticado.
-- Políticas RLS para proteger los registros de cada usuario.
-- La API Key de Groq se mantiene del lado del servidor.
-
-## 📌 Estado del proyecto
-
-Proyecto en desarrollo.
+The result is a more precise prompt, ready to copy or use with an AI assistant.
 
 ---
 
-**Refine AI**  
-*Una buena respuesta comienza con un buen prompt.*
+## Features
+
+- **Prompt Templates** — Start with predefined templates for different use cases.
+- **Two Working Modes** — Choose the workflow that best fits your prompt creation process.
+- **Structured Input** — Organize your ideas through specific fields:
+  - Idea
+  - Role
+  - Context
+  - Objective
+  - Format and Tone
+  - Restrictions
+- **Guided Questions** — Answer optional AI-generated questions to provide more context and improve the final result.
+- **Prompt Refinement** — Generate an improved version of your original prompt.
+- **Prompt Preview** — Review the refined prompt before using it.
+- **Improvement Feedback** — Understand what changed and why the prompt was improved.
+- **Copy Prompt** — Copy the final result to your clipboard.
+- **Download Prompt** — Save the generated prompt.
+- **Send to ChatGPT** — Continue working with the refined prompt in ChatGPT.
+- **Regenerate** — Generate another version while preserving your current configuration.
+- **Reset** — Start a new refinement process.
+
+## How It Works
+
+```text
+Choose a template or start from scratch
+              ↓
+Describe your idea
+              ↓
+Complete the prompt fields
+              ↓
+Answer optional guided questions
+              ↓
+Refine your prompt
+              ↓
+Review the improved version
+              ↓
+Copy, download or send to ChatGPT
+```
+
+## Prompt Structure
+
+Refine organizes the information into structured sections to help produce more complete instructions.
+
+| Field | Purpose |
+|---|---|
+| Idea | Describe what you want to accomplish. |
+| Role | Define the role the AI should assume. |
+| Context | Provide relevant background information. |
+| Objective | Specify the expected outcome. |
+| Format & Tone | Define how the response should be presented. |
+| Restrictions | Specify limitations and requirements. |
+
+## Architecture
+
+The application separates the user interface, prompt refinement logic, and API communication.
+
+### Main Components
+
+- `PromptRefiner.tsx` — Main prompt refinement interface.
+- `PromptPreview` — Displays the generated prompt.
+- `PromptForm` — Handles structured prompt input.
+- `PromptProgress` — Provides feedback during the refinement process.
+
+### Main Hook
+
+- `usePromptRefiner.ts` — Manages the prompt refinement workflow and state.
+
+### API
+
+```text
+/api/ai/refine
+```
+
+The refinement endpoint provides a dedicated layer for AI processing, keeping the interface independent from the underlying AI implementation.
+
+## Tech Stack
+
+The project uses a modern React-based architecture with a dedicated API layer for prompt refinement.
+
+<!-- Add the confirmed project technologies here. -->
+
+## Quality Checks
+
+The project passes the following checks:
+
+```bash
+npm run build
+npm run lint
+npx knip
+```
+
+## Project Status
+
+**Functional application**
+
+The current implementation includes the complete prompt refinement workflow, from initial idea and structured input to the final improved prompt.
+
+---
+
+*Better prompts start with better questions.*
+
