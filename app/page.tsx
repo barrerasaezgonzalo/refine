@@ -5,6 +5,7 @@ import PromptBuilder from "./components/prompts/PromptBuilder";
 import { AIQuestions } from "./components/prompts/AIQuestions";
 import { PromptResponse } from "./components/prompts/PromptResponse";
 import { useAuth } from "./hooks/useAuth";
+import { Dock } from "./components/ui/Dock";
 
 export default function AppContainer() {
   const { currentView } = usePrompt();
@@ -12,7 +13,10 @@ export default function AppContainer() {
   if (!user) {
     return null;
   }
-  return (
+  return (<>
+    <div className="group fixed left-0 top-1/2 z-50 -translate-y-1/2">
+        <Dock />
+      </div>
     <div className="flex justify-center h-full flex-1 bg-neutral-900 text-neutral-200 font-mono">
       <div className="bg-neutral-800 rounded-2xl border border-white/20 w-[1820px] my-4">
         <Header />
@@ -20,6 +24,6 @@ export default function AppContainer() {
         {currentView === "question" && <AIQuestions />}
         {currentView === "response" && <PromptResponse />}
       </div>
-    </div>
+    </div></>
   );
 }
