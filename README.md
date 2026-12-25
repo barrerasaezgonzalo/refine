@@ -92,8 +92,6 @@ The refinement endpoint provides a dedicated layer for AI processing, keeping th
 
 The project uses a modern React-based architecture with a dedicated API layer for prompt refinement.
 
-<!-- Add the confirmed project technologies here. -->
-
 ## Quality Checks
 
 The project passes the following checks:
